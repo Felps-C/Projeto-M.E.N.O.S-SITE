@@ -5,20 +5,18 @@ import Logo from '../components/Logo.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { cadastrarEstudante, entrar, listarEscolas } from '../api/endpoints.js';
 
-const VAZIO = { escolaId: '', nome: '', matriculaEscolar: '', email: '', senha: '', confirmar: '' };
+const VAZIO = { nome: '', matriculaEscolar: '', senha: '', escolaId: '' };
 
 function validar(f) {
   const e = {};
-  if (!f.escolaId) e.escolaId = 'Escolha a sua escola';
   if (!f.nome.trim()) e.nome = 'Informe o seu nome';
   if (!f.matriculaEscolar.trim()) e.matriculaEscolar = 'Informe a sua matrícula';
-  if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = 'Informe um e-mail válido';
   if (f.senha.length < 6) e.senha = 'A senha deve ter pelo menos 6 caracteres';
-  if (f.confirmar !== f.senha) e.confirmar = 'As senhas não conferem';
+  if (!f.escolaId) e.escolaId = 'Escolha a sua escola';
   return e;
 }
 
-// Cadastro do aluno. Além de matrícula e senha (Figma), o backend também exige nome, e-mail e escola.
+// Cadastro do aluno: só nome, matrícula, senha e escola. Depois de criar a conta, ele entra com a matrícula.
 export default function Cadastro() {
   const { sessao, login } = useAuth();
   const [form, setForm] = useState(VAZIO);
@@ -53,13 +51,12 @@ export default function Cadastro() {
     try {
       await cadastrarEstudante({
         nome: form.nome.trim(),
-        email: form.email.trim(),
         senha: form.senha,
         matriculaEscolar: form.matriculaEscolar.trim(),
         escolaId: Number(form.escolaId),
       });
       // Conta criada: já entra no sistema (o login devolve o token que a API exige).
-      const dados = await entrar(form.email.trim(), form.senha);
+      const dados = await entrar(form.matriculaEscolar.trim(), form.senha);
       setRecemCadastrado(true);
       login(dados);
     } catch (e) {
@@ -75,6 +72,10 @@ export default function Cadastro() {
       <p className="subtitulo">Preencha os dados para começar</p>
 
       <form onSubmit={enviar} noValidate>
+        <Campo rotulo="Nome" value={form.nome} onChange={mudar('nome')} placeholder="Digite seu nome" erro={erros.nome} autoComplete="name" />
+        <Campo rotulo="Matrícula" value={form.matriculaEscolar} onChange={mudar('matriculaEscolar')} placeholder="Digite sua matrícula" dica="É o número de matrícula que a sua escola deu a você." erro={erros.matriculaEscolar} />
+        <Campo rotulo="Senha" tipo="senha" value={form.senha} onChange={mudar('senha')} placeholder="Crie uma senha" erro={erros.senha} autoComplete="new-password" />
+
         <div className="campo">
           <label>
             <span className="campo-rotulo">Escola</span>
@@ -89,12 +90,6 @@ export default function Cadastro() {
           </label>
           {erros.escolaId && <span className="campo-erro">{erros.escolaId}</span>}
         </div>
-
-        <Campo rotulo="Nome" value={form.nome} onChange={mudar('nome')} placeholder="Digite seu nome" erro={erros.nome} autoComplete="name" />
-        <Campo rotulo="Matrícula" value={form.matriculaEscolar} onChange={mudar('matriculaEscolar')} placeholder="Digite sua matrícula" erro={erros.matriculaEscolar} />
-        <Campo rotulo="E-mail" tipo="email" value={form.email} onChange={mudar('email')} placeholder="Digite seu e-mail" erro={erros.email} autoComplete="email" />
-        <Campo rotulo="Senha" tipo="senha" value={form.senha} onChange={mudar('senha')} placeholder="Crie uma senha" erro={erros.senha} autoComplete="new-password" />
-        <Campo rotulo="Confirmar senha" tipo="senha" value={form.confirmar} onChange={mudar('confirmar')} placeholder="Repita a senha" erro={erros.confirmar} autoComplete="new-password" />
 
         {erroGeral && <p className="erro-geral" role="alert">{erroGeral}</p>}
 

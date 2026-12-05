@@ -66,10 +66,14 @@ export default function Perfil() {
           <dl className="perfil-info">
             <dt>Nome</dt>
             <dd>{estudante?.nome ?? sessao.nome}</dd>
-            <dt>E-mail</dt>
-            <dd>{estudante?.email ?? '—'}</dd>
             <dt>Matrícula</dt>
             <dd>{estudante?.matriculaEscolar ?? '—'}</dd>
+            {estudante?.email && (
+              <>
+                <dt>E-mail</dt>
+                <dd>{estudante.email}</dd>
+              </>
+            )}
           </dl>
         )}
         <Opcao para="/aluno/saude">Saúde e alergias</Opcao>

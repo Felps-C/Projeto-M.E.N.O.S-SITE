@@ -43,6 +43,15 @@ export default function Login() {
       <h1>Bem-vindo(a)</h1>
       <p className="subtitulo">Acesse sua conta para continuar</p>
 
+      <div className="intro-sistema">
+        <p><strong>O que é o M.E.N.O.S.?</strong> Um sistema para a escola reduzir o desperdício da merenda, com a ajuda de quem come.</p>
+        <ul>
+          <li>Veja o cardápio do dia</li>
+          <li>Dê sua opinião nas enquetes</li>
+          <li>Ajude a escola a planejar melhor a merenda</li>
+        </ul>
+      </div>
+
       <form onSubmit={enviar} noValidate>
         <Campo
           rotulo="Matrícula ou CNPJ"
@@ -76,9 +85,10 @@ export default function Login() {
         </button>
       </form>
 
-      <p className="rodape-auth">
-        Não tem login? <Link to="/cadastro">Cadastre-se</Link>
-      </p>
+      <div className="chamada-cadastro">
+        <span>Primeiro acesso?</span>
+        <Link to="/cadastro" className="botao contorno botao-link">Criar minha conta</Link>
+      </div>
     </div>
   );
 }

@@ -56,7 +56,7 @@ export default function Saude() {
     try {
       await atualizarEstudante(sessao.id, {
         nome: estudante.nome,
-        email: estudante.email,
+        email: estudante.email || undefined,
         matriculaEscolar: estudante.matriculaEscolar,
         escolaId: estudante.escolaId,
         alergias: montarAlergias(marcadas, observacoes),
@@ -74,6 +74,11 @@ export default function Saude() {
     <form className="aluno-pagina" onSubmit={salvar}>
       <h1>Saúde e Alergias</h1>
       <p className="aluno-pagina-sub">Nos ajude a cuidar melhor da sua alimentação escolar</p>
+      <p className="saude-nota">
+        Suas respostas ajudam a escola a planejar a merenda para todos. Elas não mudam o cardápio que você vê, e no
+        relatório da escola aparecem só como totais, sem nome. Se não tiver nenhuma restrição, marque "Nenhuma
+        restrição alimentar" e continue.
+      </p>
 
       {!estudante && !erro && <p className="detalhe">Carregando...</p>}
 

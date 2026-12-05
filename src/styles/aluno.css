@@ -45,6 +45,34 @@
 .aviso-info { margin: 0 0 14px; color: var(--cor-texto-suave); font-size: 0.85rem; }
 .rodape-auth { margin-top: 24px; font-size: 0.9rem; }
 
+/* Dica abaixo de um campo (ex.: matrícula) */
+.campo-dica { display: block; margin-top: 4px; color: var(--cor-texto-suave); font-size: 0.8rem; }
+
+/* Introdução na tela de login */
+.intro-sistema {
+  margin: 0 0 24px; padding: 14px 16px; text-align: left;
+  background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: var(--raio);
+  font-size: 0.88rem; line-height: 1.45;
+}
+.intro-sistema p { margin: 0 0 8px; }
+.intro-sistema ul { margin: 0; padding-left: 20px; color: var(--cor-texto-suave); }
+
+/* "Primeiro acesso? Criar minha conta" (botão bem visível no login) */
+.chamada-cadastro {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  margin-top: 24px; font-size: 0.9rem; color: var(--cor-texto-suave);
+}
+.botao-link {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 47px;
+  box-sizing: border-box; text-decoration: none; padding: 0 20px;
+}
+
+/* Explicação na tela de Saúde e Alergias */
+.saude-nota {
+  margin: -12px 0 18px; padding: 10px 12px; border-radius: 8px;
+  background: var(--cor-ok-fundo, #E6F2EF); color: var(--cor-texto-suave); font-size: 0.82rem; line-height: 1.45;
+}
+
 /* ===== Home do aluno ===== */
 .aluno-cabecalho {
   display: flex; align-items: center; gap: 12px;
